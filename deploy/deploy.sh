@@ -13,7 +13,7 @@ if [ "$TARGET" = "local" ]; then
   command -v docker >/dev/null || { echo "Docker kuruluyor..."; curl -fsSL https://get.docker.com | sh; }
   docker compose up -d --build --remove-orphans
   for i in $(seq 1 10); do
-    curl -fsS http://127.0.0.1/healthz >/dev/null 2>&1 && { echo "✔ Yayında: http://$(hostname -I | awk '{print $1}')/"; exit 0; }
+    curl -fsS http://127.0.0.1:${HOST_PORT:-80}/healthz >/dev/null 2>&1 && { echo "✔ Yayında: http://$(hostname -I | awk "{print \$1}"):${HOST_PORT:-80}/"; exit 0; }
     sleep 3
   done
   echo "✘ Sağlık kontrolü başarısız: docker compose logs --tail=50" >&2
@@ -37,7 +37,7 @@ ssh "$TARGET" "cd $APP_DIR && docker compose up -d --build --remove-orphans && d
 
 echo "→ Sağlık kontrolü"
 for i in 1 2 3 4 5 6 7 8 9 10; do
-  if ssh "$TARGET" "curl -fsS http://127.0.0.1/healthz" >/dev/null 2>&1; then
+  if ssh "$TARGET" "curl -fsS http://127.0.0.1:${HOST_PORT:-80}/healthz" >/dev/null 2>&1; then
     echo "✔ Yayında: http://${TARGET#*@}/"
     exit 0
   fi
