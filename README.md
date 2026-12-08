@@ -23,17 +23,32 @@ npm run build   # tip kontrolü + üretim derlemesi
 | Öneriler | Kural tabanlı içgörüler (tasarruf oranı, acil fon, yoğunlaşma, kripto payı) + risk profiline göre hedef dağılım karşılaştırması |
 | Depolama | `localStorage` (veri sunucuya gitmez) + JSON yedekle/geri yükle |
 
-## Sunucuya kurulum (Docker + nginx)
+## Yayın: Coolify (80.253.240.243)
+
+Bu sunucu Coolify ile yönetiliyor. 80/443 portlarını `coolify-proxy` (Traefik) tutar, bu yüzden uygulama doğrudan porta bağlanmaz; Coolify'da **Dockerfile** build pack ile çalışır.
+
+| Coolify ayarı | Değer |
+|---|---|
+| Repository | `izmgamestudios/teknodoz-finance` |
+| Branch | `claude/zen-johnson-jwjtjk` (kod `main`'e alınınca `main`) |
+| Build Pack | `Dockerfile` |
+| Base Directory | `/` (dal adı buraya **yazılmaz**) |
+| Dockerfile Location | `/Dockerfile` |
+| Ports Exposes | `80` (imajdaki nginx) |
+
+Sağlık kontrolü `Dockerfile`'daki `HEALTHCHECK` ile `/healthz` üzerinden yapılır. Yeni sürüm için Coolify'da **Deploy**'a bas veya API'yi kullan: `POST /api/v1/deploy?uuid=<uygulama-uuid>`.
+
+## Coolify olmayan sunucuya kurulum (Docker Compose + nginx)
 
 Sunucuda Docker ve `docker compose` olmalı. Sunucunun üzerindeysen repo klasöründe `./deploy/deploy.sh local` (Docker yoksa kurar). Uzaktan, SSH anahtarınla:
 
 ```bash
-./deploy/deploy.sh root@80.253.240.243
+./deploy/deploy.sh kullanici@sunucu
 ```
 
-Betik `git archive HEAD` ile kodu `/opt/teknodoz-finance`'e gönderir, `docker compose up -d --build` çalıştırır ve `/healthz` ile doğrular. Uygulama `http://80.253.240.243/` adresinde 80. portta yayınlanır.
+Betik `git archive HEAD` ile kodu `/opt/teknodoz-finance`'e gönderir, `docker compose up -d --build` çalıştırır ve `/healthz` ile doğrular. Varsayılan yayın portu 80'dir; port doluysa `HOST_PORT=8090 ./deploy/deploy.sh local` gibi başka bir port ver. Coolify sunucusunda bu betiği kullanma: 80 portu proxy'ye aittir.
 
-> HTTPS için alan adı gerekir (IP'ye Let's Encrypt sertifikası verilmez). Alan adı bağlanınca Cloudflare proxy veya Caddy önüne konabilir. Veri tarayıcıda tutulduğu için düz HTTP'de ağ üzerinden finansal veri akmaz; yine de HTTPS önerilir.
+> HTTPS için alan adı gerekir (IP'ye Let's Encrypt sertifikası verilmez). Coolify'da alan adı tanımlanınca Traefik sertifikayı otomatik alır. Veri tarayıcıda tutulduğu için düz HTTP'de ağ üzerinden finansal veri akmaz; yine de HTTPS önerilir.
 
 ## Yol haritası
 
