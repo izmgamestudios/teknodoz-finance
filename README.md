@@ -25,7 +25,7 @@ npm run build   # tip kontrolü + üretim derlemesi
 
 ## Sunucuya kurulum (Docker + nginx)
 
-Sunucuda Docker ve `docker compose` olmalı (`curl -fsSL https://get.docker.com | sh`). Yerelden:
+Sunucuda Docker ve `docker compose` olmalı. Sunucunun üzerindeysen repo klasöründe `./deploy/deploy.sh local` (Docker yoksa kurar). Uzaktan, SSH anahtarınla:
 
 ```bash
 ./deploy/deploy.sh root@80.253.240.243
