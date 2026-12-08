@@ -1,0 +1,15 @@
+# docker-compose.yml
+services:
+  web:
+    build: .
+    container_name: teknodoz-finance
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

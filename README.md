@@ -18,7 +18,22 @@ npm run build   # tip kontrolü + üretim derlemesi
 | İçerik | 4 modül, 8 ders, 24 quiz sorusu (`src/data/lessons.ts`) |
 | Gamification | XP, seviye (100 XP), günlük seri, 7 rozet (`src/lib/progress.tsx`) |
 | Simülatörler | Bütçe 50/30/20 + acil fon, enflasyon & bileşik getiri, kredi kartı borç kapatma (`src/lib/finance.ts`) |
-| Depolama | `localStorage` (sürümlü anahtar) |
+| Gelir-Gider | Günlük/haftalık/aylık tablo, kategori dağılımı, CSV dışa aktarım (`src/lib/ledger.ts`) |
+| Yatırım takibi | Varlık ekleme, elle fiyat güncelleme, K/Z, sınıf dağılımı (`src/lib/portfolio.ts`) |
+| Öneriler | Kural tabanlı içgörüler (tasarruf oranı, acil fon, yoğunlaşma, kripto payı) + risk profiline göre hedef dağılım karşılaştırması |
+| Depolama | `localStorage` (veri sunucuya gitmez) + JSON yedekle/geri yükle |
+
+## Sunucuya kurulum (Docker + nginx)
+
+Sunucuda Docker ve `docker compose` olmalı (`curl -fsSL https://get.docker.com | sh`). Yerelden:
+
+```bash
+./deploy/deploy.sh root@80.253.240.243
+```
+
+Betik `git archive HEAD` ile kodu `/opt/teknodoz-finance`'e gönderir, `docker compose up -d --build` çalıştırır ve `/healthz` ile doğrular. Uygulama `http://80.253.240.243/` adresinde 80. portta yayınlanır.
+
+> HTTPS için alan adı gerekir (IP'ye Let's Encrypt sertifikası verilmez). Alan adı bağlanınca Cloudflare proxy veya Caddy önüne konabilir. Veri tarayıcıda tutulduğu için düz HTTP'de ağ üzerinden finansal veri akmaz; yine de HTTPS önerilir.
 
 ## Yol haritası
 
